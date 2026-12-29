@@ -1,0 +1,1141 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <title>SQUADRON FUTSAL</title>
+    <meta name="theme-color" content="#102e59" />
+    <link rel="manifest" href="./manifest.json" />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="./icons/icon-32.png"
+    />
+    <link rel="apple-touch-icon" sizes="180x180" href="./icons/icon-180.png" />
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+    <style>
+      @font-face {
+        font-family: ROKAF;
+        src: url("https://cdn.jsdelivr.net/gh/sweetherofonts/fontshero_pack3/rokafslabserifmedium/rokafslabserifmedium-Medium.woff2")
+          format("woff2");
+        font-weight: 500;
+        font-style: normal;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: ROKAF;
+        src: url("https://cdn.jsdelivr.net/gh/sweetherofonts/fontshero_pack3/rokafslabserifmedium/rokafslabserifmedium-Bold.woff2")
+          format("woff2");
+        font-weight: 700;
+        font-style: normal;
+        font-display: swap;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      :root {
+        --ink: #14243b;
+        --muted: #64748b;
+        --green: #175ba5;
+        --line: #e5ebf3;
+        --bg: #f1f5fa;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          14px ROKAF,
+          system-ui,
+          sans-serif;
+      }
+      button,
+      input,
+      select {
+        font: inherit;
+      }
+      button {
+        cursor: pointer;
+        border: 0;
+        background: #eaf1fa;
+        color: var(--ink);
+        border-radius: 8px;
+        padding: 10px 14px;
+        min-height: 44px;
+      }
+      button.primary,
+      button.active {
+        background: #175ba5;
+        color: white;
+      }
+      header {
+        background: #102e59;
+        color: white;
+      }
+      .mast {
+        max-width: 820px;
+        margin: auto;
+        padding: 17px 18px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .brandmark {
+        width: 37px;
+        height: 37px;
+        background: #c4e7ff;
+        color: #102e59;
+        border-radius: 11px;
+        display: grid;
+        place-items: center;
+        font-size: 23px;
+        font-weight: 900;
+      }
+      .mast h1 {
+        font-size: 19px;
+        letter-spacing: -0.6px;
+        margin: 0;
+        font-weight: 850;
+      }
+      .mast small {
+        font-size: 10px;
+        color: #d6e8fa;
+        letter-spacing: 1.6px;
+      }
+      .live {
+        margin-left: auto;
+        color: #e3f3ff;
+        font-size: 10px;
+        letter-spacing: 1px;
+      }
+      main {
+        max-width: 820px;
+        margin: auto;
+        padding: 0 12px 40px;
+      }
+      #season {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 15px 3px 8px;
+      }
+      #season label {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        color: var(--muted);
+        font-size: 12px;
+      }
+      #season select {
+        border: 0;
+        background: transparent;
+        font-weight: 750;
+        color: var(--ink);
+        padding: 5px;
+        min-height: 44px;
+      }
+      #nav {
+        display: flex;
+        background: white;
+        border-radius: 12px 12px 0 0;
+        margin: 0;
+        gap: 0;
+        border-bottom: 1px solid var(--line);
+        position: sticky;
+        top: 0;
+        z-index: 3;
+      }
+      #nav button {
+        flex: 1;
+        background: transparent;
+        color: var(--muted);
+        border-radius: 0;
+        padding: 12px 4px;
+        font-weight: 650;
+        border-bottom: 3px solid transparent;
+        min-height: 52px;
+      }
+      #nav button.active {
+        color: var(--green);
+        border-bottom-color: var(--green);
+      }
+      section {
+        background: white;
+        border-radius: 12px;
+        padding: 18px;
+        margin: 12px 0;
+      }
+      h2 {
+        font-size: 19px;
+        margin: 0 0 14px;
+        letter-spacing: -0.5px;
+      }
+      h3 {
+        margin: 12px 0;
+      }
+      .stats {
+        display: flex;
+        background: white;
+        border-radius: 0 0 12px 12px;
+        padding: 16px 0;
+        margin-bottom: 12px;
+      }
+      .stat {
+        flex: 1;
+        text-align: center;
+        border-right: 1px solid var(--line);
+      }
+      .stat:last-child {
+        border: 0;
+      }
+      .stat b {
+        display: block;
+        font-size: 23px;
+        line-height: 1.4;
+        font-variant-numeric: tabular-nums;
+      }
+      .muted,
+      small {
+        color: var(--muted);
+      }
+      .hero {
+        background: #e5f1ff;
+        color: #153c70;
+        padding: 17px;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin: 14px 0;
+      }
+      .hero small {
+        color: #476a91;
+      }
+      .hero h2 {
+        margin: 4px 0;
+        font-size: 20px;
+      }
+      .hero strong {
+        font-size: 34px;
+        margin-left: auto;
+        line-height: 1;
+      }
+      .avatar {
+        display: grid;
+        place-items: center;
+        background: #cce4ff;
+        color: #175ba5;
+        width: 46px;
+        height: 46px;
+        border-radius: 50%;
+        font-weight: 800;
+        font-size: 20px;
+        flex-shrink: 0;
+      }
+      .metricnav {
+        display: flex;
+        gap: 6px;
+        overflow: auto;
+      }
+      .metricnav button {
+        flex: 1;
+        white-space: nowrap;
+        font-size: 13px;
+        font-weight: 650;
+      }
+      .scroll {
+        overflow: auto;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        white-space: nowrap;
+        font-variant-numeric: tabular-nums;
+      }
+      th,
+      td {
+        text-align: right;
+        padding: 14px 8px;
+        border-bottom: 1px solid var(--line);
+      }
+      th {
+        font-size: 11px;
+        color: var(--muted);
+        font-weight: 600;
+      }
+      td:nth-child(2),
+      th:nth-child(2) {
+        text-align: left;
+      }
+      td:first-child,
+      th:first-child {
+        text-align: center;
+        width: 34px;
+        color: var(--muted);
+      }
+      tr:first-child td:first-child {
+        color: var(--green);
+        font-weight: 800;
+      }
+      .em {
+        color: var(--green);
+        font-weight: 800;
+        background: #edf5ff;
+      }
+      .person {
+        font-weight: 700;
+      }
+      .person small {
+        display: block;
+        font-size: 11px;
+        font-weight: 400;
+        margin-top: 3px;
+      }
+      input,
+      select {
+        border: 1px solid #d8e3f1;
+        border-radius: 8px;
+        padding: 10px;
+        max-width: 100%;
+        background: white;
+        color: var(--ink);
+        min-height: 44px;
+      }
+      label {
+        display: inline-block;
+        margin: 5px 3px;
+      }
+      form {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        align-items: center;
+      }
+      .match {
+        border-bottom: 1px solid var(--line);
+        padding: 15px 0;
+      }
+      .score {
+        font-size: 24px;
+        font-weight: 800;
+        text-align: center;
+        margin: 10px;
+      }
+      .note {
+        font-size: 11px;
+        color: var(--muted);
+        line-height: 1.7;
+      }
+      .roster {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+        gap: 5px;
+        width: 100%;
+      }
+      .roster label {
+        background: #eff5fc;
+        padding: 8px;
+        border-radius: 6px;
+      }
+      .record input {
+        width: 60px;
+      }
+      .record select {
+        width: 75px;
+      }
+      footer {
+        text-align: center;
+        color: var(--muted);
+        font-size: 10px;
+        letter-spacing: 1px;
+        padding: 20px;
+      }
+      .eyebrow {
+        font-size: 10px;
+        letter-spacing: 1.5px;
+        color: var(--green);
+        font-weight: 800;
+        margin-bottom: 5px;
+      }
+      .matchtop {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .ft {
+        font-size: 10px;
+        color: var(--green);
+        font-weight: 700;
+      }
+      .scoreline {
+        display: grid;
+        grid-template-columns: 1fr auto 1fr;
+        align-items: center;
+        text-align: center;
+        gap: 12px;
+        padding: 15px 0;
+      }
+      .scoreline b {
+        font-size: 27px;
+      }
+      .teamdot {
+        display: block;
+        width: 27px;
+        height: 27px;
+        border-radius: 50%;
+        margin: 0 auto 6px;
+        background: #367ac8;
+      }
+      .teamdot.white {
+        background: #e5ebf3;
+        border: 1px solid #ccd8e7;
+      }
+      .mvp {
+        background: #edf5ff;
+        border-radius: 7px;
+        padding: 8px 10px;
+        color: #175ba5;
+        font-size: 12px;
+      }
+      header {
+        background: linear-gradient(
+          115deg,
+          #102e59 0%,
+          #175ba5 58%,
+          #399bd5 100%
+        );
+      }
+      .hero {
+        background: linear-gradient(120deg, #102e59, #175ba5 65%, #287fb9);
+        color: white;
+      }
+      .hero small {
+        color: #d9ecff;
+      }
+      .hero .avatar {
+        background: #ffffff24;
+        color: white;
+      }
+      .mast small {
+        color: #e5f2ff;
+      }
+      button.primary,
+      .metricnav button.active {
+        background: linear-gradient(110deg, #123d77, #237fbe);
+        color: white;
+      }
+      button,
+      input,
+      select {
+        font-family: ROKAF, system-ui, sans-serif;
+      }
+      .mast h1 {
+        font-weight: 700;
+      }
+      body,
+      button,
+      input,
+      select,
+      textarea {
+        font-family: ROKAF, system-ui, sans-serif;
+        font-weight: 500;
+      }
+      h1,
+      h2,
+      h3,
+      b,
+      strong,
+      .person,
+      .em,
+      button.active {
+        font-weight: 700;
+      }
+      footer .fontstatus {
+        display: block;
+        margin-top: 6px;
+      }
+      .danger {
+        background: #fff0f0;
+        color: #b42318;
+        border: 1px solid #f4cccc;
+      }
+      .player-actions {
+        display: flex;
+        gap: 6px;
+        flex-wrap: wrap;
+        margin-top: 8px;
+      }
+      #view > .stats + section .note {
+        white-space: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+      }
+      button:focus-visible,
+      input:focus-visible,
+      select:focus-visible {
+        outline: 3px solid #78bdf0;
+        outline-offset: 2px;
+      }
+      .scroll {
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: thin;
+      }
+      main {
+        padding-left: max(12px, env(safe-area-inset-left));
+        padding-right: max(12px, env(safe-area-inset-right));
+      }
+      .mast {
+        padding-left: max(18px, env(safe-area-inset-left));
+        padding-right: max(18px, env(safe-area-inset-right));
+      }
+      footer {
+        padding-left: max(20px, env(safe-area-inset-left));
+        padding-right: max(20px, env(safe-area-inset-right));
+      }
+      @media (max-width: 480px) {
+        body {
+          font-size: 15px;
+        }
+        main {
+          padding: 0 max(8px, env(safe-area-inset-right)) 30px
+            max(8px, env(safe-area-inset-left));
+        }
+        section {
+          padding: 16px 12px;
+        }
+        .mast {
+          padding: 14px max(13px, env(safe-area-inset-right)) 14px
+            max(13px, env(safe-area-inset-left));
+          gap: 10px;
+        }
+        .brandmark {
+          flex: 0 0 37px;
+        }
+        .live {
+          font-size: 9px;
+          letter-spacing: 0.6px;
+        }
+        #season {
+          padding-top: 8px;
+        }
+        #nav button {
+          padding: 10px 2px;
+          font-size: 13px;
+          white-space: nowrap;
+        }
+        .hero {
+          gap: 9px;
+          padding: 14px 12px;
+        }
+        .hero > div:nth-child(2) {
+          min-width: 0;
+        }
+        .hero h2 {
+          overflow-wrap: anywhere;
+          font-size: 18px;
+        }
+        .hero strong {
+          flex: 0 0 auto;
+          font-size: 28px;
+        }
+        .metricnav {
+          gap: 4px;
+        }
+        .metricnav button {
+          padding: 10px 8px;
+          font-size: 12px;
+        }
+        th,
+        td {
+          padding: 12px 6px;
+          font-size: 12px;
+        }
+        th {
+          font-size: 10px;
+        }
+        form > input,
+        form > select {
+          flex: 1 1 135px;
+          min-width: 0;
+          font-size: 16px;
+        }
+        form > button {
+          flex: 1 1 100px;
+        }
+        #pf label {
+          display: flex;
+          flex: 1 1 135px;
+          align-items: center;
+          gap: 4px;
+        }
+        #pf label input {
+          flex: 1;
+          min-width: 0;
+          font-size: 16px;
+        }
+        #weekEdit,
+        #matchEdit {
+          width: 100%;
+          margin-bottom: 8px;
+          font-size: 16px;
+        }
+        #view section:first-child p label {
+          display: block;
+          width: 100%;
+        }
+        #view input[type="file"] {
+          display: block;
+          width: 100%;
+          min-width: 0;
+          margin-top: 8px;
+        }
+        .roster {
+          grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+          gap: 6px;
+        }
+        .roster label {
+          min-height: 44px;
+          display: flex;
+          align-items: center;
+        }
+        .roster input {
+          flex: 0 0 auto;
+          width: 20px;
+          height: 20px;
+          margin: 0 6px 0 0;
+        }
+        .record input {
+          width: 54px;
+          font-size: 16px;
+        }
+        .record td {
+          padding: 8px 4px;
+        }
+        .record select {
+          width: 68px;
+          font-size: 16px;
+        }
+        .matchtop {
+          gap: 8px;
+        }
+        .scoreline {
+          gap: 6px;
+        }
+        .scoreline > div {
+          min-width: 0;
+          overflow-wrap: anywhere;
+        }
+        #view > .stats + section .note {
+          font-size: 9px;
+          letter-spacing: -0.1px;
+        }
+        footer {
+          padding-bottom: max(20px, env(safe-area-inset-bottom));
+          font-size: 9px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="mast">
+        <div class="brandmark">⚽</div>
+        <div>
+          <h1>SQUADRON FUTSAL</h1>
+          <small>ROKAF · 풋살 기록실</small>
+        </div>
+        <span class="live">● RECORDS</span>
+      </div>
+    </header>
+    <main>
+      <div id="season"></div>
+      <nav id="nav"></nav>
+      <div id="view"></div>
+    </main>
+    <footer>
+      SQUADRON FUTSAL · STATIC RECORD CENTER · 서체: 대한민국공군<span
+        class="fontstatus"
+        id="fontstatus"
+        >강한공군체 로딩 중</span
+      >
+    </footer>
+    <script id="published" type="application/json">
+      {
+        "players": [
+          { "id": "p1", "name": "김○○", "cohort": 850, "active": true },
+          { "id": "p2", "name": "이○○", "cohort": 852, "active": true },
+          { "id": "p3", "name": "박○○", "cohort": 849, "active": true },
+          { "id": "p4", "name": "최○○", "cohort": 855, "active": true }
+        ],
+        "seasons": [
+          {
+            "id": "s1",
+            "name": "예시 시즌",
+            "start": "2026-01-01",
+            "end": "2026-12-31"
+          }
+        ],
+        "weeks": [
+          {
+            "id": "w1",
+            "season": "s1",
+            "date": "2026-12-28",
+            "players": ["p1", "p2", "p3", "p4"]
+          }
+        ],
+        "matches": [
+          {
+            "id": "m1",
+            "week": "w1",
+            "date": "2026-12-28",
+            "a": "블루",
+            "b": "화이트",
+            "mvp": "p1",
+            "records": [
+              { "id": "p1", "team": "A", "g": 3, "a": 1 },
+              { "id": "p2", "team": "A", "g": 1, "a": 2 },
+              { "id": "p3", "team": "B", "g": 2, "a": 0 },
+              { "id": "p4", "team": "B", "g": 0, "a": 0 }
+            ]
+          }
+        ]
+      }
+    </script>
+    <script>
+      const $ = (s) => document.querySelector(s),
+        esc = (s) =>
+          String(s ?? "").replace(
+            /[&<>"']/g,
+            (c) =>
+              ({
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#39;",
+              })[c],
+          ),
+        uid = () =>
+          Date.now().toString(36) + Math.random().toString(36).slice(2, 8),
+        base = JSON.parse($("#published").textContent);
+      let data = structuredClone(base),
+        editing = false,
+        tab = "순위",
+        metric = "p",
+        sid = data.seasons[0]?.id,
+        editWeek = "",
+        editMatch = "";
+      const key = "squadron-static-draft";
+      function save() {
+        delete data.history;
+        try {
+          localStorage.setItem(key, JSON.stringify(data));
+        } catch (e) {
+          alert("로컬 저장 실패: 파일로 백업하세요.");
+        }
+        render();
+      }
+      const player = (id) => data.players.find((p) => p.id === id),
+        pname = (id) =>
+          player(id) ? `${player(id).name} · ${player(id).cohort}기` : "미지정",
+        today = () => new Date().toISOString().slice(0, 10),
+        monday = (d) => {
+          let t = new Date(d + "T00:00:00Z");
+          t.setUTCDate(t.getUTCDate() - ((t.getUTCDay() + 6) % 7));
+          return t.toISOString().slice(0, 10);
+        },
+        weeks = () => data.weeks.filter((w) => w.season === sid),
+        matches = () =>
+          data.matches.filter((m) => weeks().some((w) => w.id === m.week));
+      function ranking() {
+        let r = data.players
+          .map((p) => ({
+            ...p,
+            n: weeks().filter((w) => w.players.includes(p.id)).length,
+            g: 0,
+            a: 0,
+            m: 0,
+          }))
+          .filter((p) => p.n);
+        for (let m of matches())
+          for (let x of m.records) {
+            let p = r.find((p) => p.id === x.id);
+            if (p) {
+              p.g += x.g;
+              p.a += x.a;
+              p.m += Number(m.mvp === p.id);
+            }
+          }
+        r.forEach((p) => (p.p = p.g + p.a));
+        let cmp = (a, b) =>
+          b[metric] - a[metric] ||
+          b.p - a.p ||
+          b.g - a.g ||
+          b.a - a.a ||
+          b.n - a.n ||
+          a.cohort - b.cohort;
+        r.sort(cmp);
+        r.forEach(
+          (p, i) =>
+            (p.rank = i && cmp(p, r[i - 1]) === 0 ? r[i - 1].rank : i + 1),
+        );
+        return r;
+      }
+      function render() {
+        $("#season").innerHTML =
+          `<label>시즌 <select id="seasonSelect">${data.seasons.map((s) => `<option value="${esc(s.id)}" ${s.id === sid ? "selected" : ""}>${esc(s.name)}</option>`).join("")}</select></label> ${editing ? " <small>편집 중 · 로컬 초안</small>" : ""}`;
+        $("#seasonSelect").onchange = (e) => {
+          sid = e.target.value;
+          editWeek = editMatch = "";
+          render();
+        };
+        $("#nav").innerHTML = ["순위", "경기 결과", "선수", "관리"]
+          .map(
+            (t) =>
+              `<button class="${tab === t ? "active" : ""}" data-tab="${t}">${t}</button>`,
+          )
+          .join("");
+        $("#nav").onclick = (e) => {
+          if (e.target.dataset.tab) {
+            tab = e.target.dataset.tab;
+            render();
+          }
+        };
+        let r = ranking();
+        if (tab === "순위")
+          $("#view").innerHTML =
+            `<div class="stats"><div class="stat"><small>참가 선수</small><b>${r.length}</b></div><div class="stat"><small>풋살 주차</small><b>${weeks().length}</b></div><div class="stat"><small>총 득점</small><b>${r.reduce((s, p) => s + p.g, 0)}</b></div></div><section><div class="eyebrow">PLAYER STATS</div><h2>선수 순위</h2><nav class="metricnav">${[
+              ["p", "공격포인트"],
+              ["g", "득점"],
+              ["a", "도움"],
+            ]
+              .map(
+                ([k, t]) =>
+                  `<button class="${metric === k ? "active" : ""}" onclick="metric='${k}';render()">${t}</button>`,
+              )
+              .join(
+                "",
+              )}</nav>${r.length ? `<div class="hero"><div class="avatar">${esc(r[0].name.slice(0, 1))}</div><div><small>시즌 리더</small><h2>${esc(r[0].name)} · ${r[0].cohort}기</h2><small>${r[0].n}회 출전</small></div><strong>${r[0][metric]}</strong></div>` : ""}<div class="scroll"><table><thead><tr>${["#", "선수", "출전", "득점", "도움", "공격P", "MVP"].map((x) => `<th>${x}</th>`).join("")}</tr></thead><tbody>${r.map((p) => `<tr><td>${p.rank}</td><td class="person">${esc(p.name)}<small>${p.cohort}기</small></td><td>${p.n}</td><td class="${metric === "g" ? "em" : ""}">${p.g}</td><td class="${metric === "a" ? "em" : ""}">${p.a}</td><td class="${metric === "p" ? "em" : ""}">${p.p}</td><td>${p.m}</td></tr>`).join("")}</tbody></table></div>${r.length ? "" : "<p>등록된 참가 기록이 없습니다.</p>"}<p class="note">공격포인트 → 득점 → 도움 → 출전 → 낮은 기수 순. 출전은 주차별 명단 기준.</p></section>`;
+        else if (tab === "경기 결과")
+          $("#view").innerHTML =
+            `<section><div class="eyebrow">MATCH CENTER</div><h2>경기 결과</h2>${
+              matches()
+                .slice()
+                .reverse()
+                .map(
+                  (m) =>
+                    `<div class="match"><div class="matchtop"><small>${esc(m.date)}</small><span class="ft">종료 · FT</span></div><div class="scoreline"><div><i class="teamdot"></i>${esc(m.a)}</div><b>${m.records.filter((x) => x.team === "A").reduce((s, x) => s + x.g, 0)} : ${m.records.filter((x) => x.team === "B").reduce((s, x) => s + x.g, 0)}</b><div><i class="teamdot white"></i>${esc(m.b)}</div></div><p class="mvp">★ MVP · ${esc(pname(m.mvp))}</p><small>${m.records.map((x) => esc(pname(x.id)) + ` (${x.g}G ${x.a}A)`).join(" / ")}</small></div>`,
+                )
+                .join("") || "경기 기록 없음"
+            }</section>`;
+        else if (tab === "선수")
+          $("#view").innerHTML =
+            `<section><h2>선수 명단</h2>${data.players.map((p) => `<div class="match">${esc(p.name)} · ${p.cohort}기 <small>${p.active ? "활동" : "비활성"}</small></div>`).join("")}</section>`;
+        else admin();
+      }
+      function admin() {
+        if (!editing) {
+          $("#view").innerHTML =
+            '<section><h2>운영자 편집</h2><p>정적 사이트의 로컬 편집 모드입니다. 공개 사이트 수정 권한은 GitHub 저장소 권한으로 관리합니다.</p><button class="primary" onclick="startEdit()">로컬 편집 시작</button></section>';
+          return;
+        }
+        let w = weeks().find((w) => w.id === editWeek),
+          m = matches().find((m) => m.id === editMatch);
+        $("#view").innerHTML =
+          `<section><h2>배포 및 백업</h2><button onclick="download(false)">JSON 백업</button> <button class="primary" onclick="download(true)">배포용 index.html</button><p><label>JSON 불러오기 <input type="file" accept=".json" onchange="importData(this)"></label></p><button onclick="if(confirm('예시 포함 모든 기록을 초기화합니까?')){data={players:[],seasons:[],weeks:[],matches:[]};sid='';save()}">전체 초기화</button> <button onclick="editing=false;data=structuredClone(base);sid=data.seasons[0]?.id;render()">공개 화면으로</button></section><section><h2>시즌 생성</h2><form id="sf"><input name="name" placeholder="시즌명" required><input name="start" type="date" required><input name="end" type="date" required><button>추가</button></form></section><section><h2>선수 관리</h2><form id="pf"><input name="name" placeholder="이름 또는 닉네임" required><label><input name="cohort" type="number" min="1" max="99999" required placeholder="기수"> 기</label><button>등록</button></form>${data.players.map((p) => `<div class="match">${esc(pname(p.id))} <button data-player="${esc(p.id)}" onclick="editPlayer(this.dataset.player)">수정</button> <button data-player="${esc(p.id)}" onclick="togglePlayer(this.dataset.player)">${p.active ? "비활성화" : "활성화"}</button> <button class="danger" data-player="${esc(p.id)}" onclick="deletePlayer(this.dataset.player)">삭제</button></div>`).join("")}</section><section><h2>주간 참가 명단</h2><select id="weekEdit"><option value="">새 명단</option>${weeks()
+            .map(
+              (x) =>
+                `<option value="${esc(x.id)}" ${x.id === editWeek ? "selected" : ""}>${esc(x.date)}</option>`,
+            )
+            .join(
+              "",
+            )}</select><form id="wf"><input name="date" type="date" required value="${w?.date || today()}"><div class="roster">${data.players
+            .filter((p) => p.active || w?.players.includes(p.id))
+            .map(
+              (p) =>
+                `<label><input type="checkbox" name="person" value="${esc(p.id)}" ${w?.players.includes(p.id) ? "checked" : ""}> ${esc(pname(p.id))}</label>`,
+            )
+            .join(
+              "",
+            )}</div><button class="primary">명단 저장</button></form></section><section><h2>경기 기록</h2><select id="matchEdit"><option value="">새 경기</option>${matches()
+            .map(
+              (x) =>
+                `<option value="${esc(x.id)}" ${x.id === editMatch ? "selected" : ""}>${esc(x.date + " " + x.a + " vs " + x.b)}</option>`,
+            )
+            .join(
+              "",
+            )}</select><form id="mf"><select name="week" required id="matchWeek"><option value="">참가 명단 선택</option>${weeks()
+            .map(
+              (x) =>
+                `<option value="${esc(x.id)}" ${m?.week === x.id ? "selected" : ""}>${esc(x.date)}</option>`,
+            )
+            .join(
+              "",
+            )}</select><input name="date" type="date" required value="${m?.date || today()}"><input name="a" required value="${esc(m?.a || "블루")}" placeholder="A팀"><input name="b" required value="${esc(m?.b || "화이트")}" placeholder="B팀"><div id="recordRows" style="width:100%"></div><button class="primary">경기 저장</button></form></section>`;
+        $("#sf").onsubmit = (e) => {
+          e.preventDefault();
+          let f = new FormData(e.target);
+          if (f.get("start") > f.get("end")) return alert("기간 오류");
+          sid = uid();
+          data.seasons.push({
+            id: sid,
+            name: f.get("name"),
+            start: f.get("start"),
+            end: f.get("end"),
+          });
+          save();
+        };
+        $("#pf").onsubmit = (e) => {
+          e.preventDefault();
+          let f = new FormData(e.target),
+            name = f.get("name").trim(),
+            cohort = Number(f.get("cohort"));
+          if (!name || !Number.isInteger(cohort) || cohort < 1) return;
+          data.players.push({ id: uid(), name, cohort, active: true });
+          save();
+        };
+        $("#weekEdit").onchange = (e) => {
+          editWeek = e.target.value;
+          render();
+        };
+        $("#wf").onsubmit = (e) => {
+          e.preventDefault();
+          let f = new FormData(e.target),
+            date = f.get("date"),
+            s = data.seasons.find((x) => x.id === sid),
+            players = f.getAll("person");
+          if (!s || date < s.start || date > s.end)
+            return alert("시즌 기간을 확인하세요");
+          let old = w || weeks().find((x) => monday(x.date) === monday(date));
+          if (
+            weeks().some(
+              (x) => x.id !== old?.id && monday(x.date) === monday(date),
+            )
+          )
+            return alert("같은 주 명단이 이미 있습니다");
+          if (
+            old &&
+            data.matches.some(
+              (x) =>
+                x.week === old.id &&
+                x.records.some((r) => !players.includes(r.id)),
+            )
+          )
+            return alert(
+              "경기 기록에 포함된 선수는 먼저 경기 기록에서 제외하세요",
+            );
+          let next = { id: old?.id || uid(), season: sid, date, players };
+          if (old) Object.assign(old, next);
+          else data.weeks.push(next);
+          editWeek = next.id;
+          save();
+        };
+        $("#matchEdit").onchange = (e) => {
+          editMatch = e.target.value;
+          render();
+        };
+        $("#matchWeek").onchange = () => rows();
+        rows();
+        $("#mf").onsubmit = (e) => {
+          e.preventDefault();
+          let f = new FormData(e.target),
+            week = weeks().find((x) => x.id === f.get("week"));
+          if (!week) return alert("명단 선택");
+          if (!week.players.length)
+            return alert(
+              "참가 명단이 비어 있습니다. 주간 참가 명단에 선수를 추가하고 저장하세요.",
+            );
+          if (monday(f.get("date")) !== monday(week.date))
+            return alert("경기 날짜는 명단과 같은 주여야 합니다");
+          let records = week.players.map((id) => ({
+            id,
+            team: f.get("t" + id),
+            g: Number(f.get("g" + id)),
+            a: Number(f.get("a" + id)),
+          }));
+          if (
+            records.some(
+              (x) =>
+                !Number.isInteger(x.g) ||
+                !Number.isInteger(x.a) ||
+                x.g < 0 ||
+                x.a < 0,
+            )
+          )
+            return alert("기록 오류");
+          let unassignedScorer = records.find(
+            (x) => !x.team && (x.g > 0 || x.a > 0),
+          );
+          if (unassignedScorer)
+            return alert(
+              `${pname(unassignedScorer.id)}: 득점 또는 도움을 기록하려면 먼저 팀을 선택하세요.`,
+            );
+          records = records.filter((x) => x.team);
+          let mvp = f.get("mvp");
+          if (mvp && !records.some((x) => x.id === mvp))
+            return alert("MVP는 경기 참가자만 가능");
+          let next = {
+            id: m?.id || uid(),
+            week: week.id,
+            date: f.get("date"),
+            a: f.get("a"),
+            b: f.get("b"),
+            mvp,
+            records,
+          };
+          if (m) Object.assign(m, next);
+          else data.matches.push(next);
+          editMatch = next.id;
+          save();
+        };
+      }
+      function rows() {
+        let w = weeks().find((x) => x.id === $("#matchWeek").value),
+          m = matches().find((x) => x.id === editMatch);
+        if (!w) {
+          $("#recordRows").innerHTML =
+            '<p class="note">참가 명단을 선택하면 선수별 득점·도움 입력란이 표시됩니다.</p>';
+          return;
+        }
+        if (!w.players.length) {
+          $("#recordRows").innerHTML =
+            '<p class="note">선택한 참가 명단에 선수가 없습니다. 주간 참가 명단에 선수를 추가하고 저장한 뒤 다시 선택하세요.</p>';
+          return;
+        }
+        $("#recordRows").innerHTML =
+          `<div class="scroll"><table class="record"><tr><th>선수</th><th>팀</th><th>득점</th><th>도움</th></tr>${w.players
+            .map((id) => {
+              let r = m?.records.find((x) => x.id === id);
+              return `<tr><td>${esc(pname(id))}</td><td><select name="t${esc(id)}">${["", "A", "B"].map((t) => `<option value="${t}" ${t === (r?.team || "") ? "selected" : ""}>${t || "미배정"}</option>`).join("")}</select></td><td><input type="number" min="0" required name="g${esc(id)}" value="${r?.g || 0}"></td><td><input type="number" min="0" required name="a${esc(id)}" value="${r?.a || 0}"></td></tr>`;
+            })
+            .join(
+              "",
+            )}</table></div><label>MVP <select name="mvp"><option value="">없음</option>${w.players.map((id) => `<option value="${esc(id)}" ${m?.mvp === id ? "selected" : ""}>${esc(pname(id))}</option>`).join("")}</select></label>`;
+      }
+      function startEdit() {
+        editing = true;
+        try {
+          let draft = localStorage.getItem(key);
+          if (draft && confirm("저장된 로컬 초안을 불러올까요?")) {
+            data = JSON.parse(draft);
+            delete data.history;
+          }
+        } catch {}
+        sid = data.seasons.some((s) => s.id === sid)
+          ? sid
+          : data.seasons[0]?.id;
+        render();
+      }
+      function editPlayer(id) {
+        let p = player(id),
+          name = prompt("이름", p.name);
+        if (!name?.trim()) return;
+        let c = prompt("기수 숫자", p.cohort);
+        if (!c || !/^\d+$/.test(c) || Number(c) < 1 || Number(c) > 99999)
+          return alert("기수 오류");
+        p.name = name.trim();
+        p.cohort = Number(c);
+        save();
+      }
+      function togglePlayer(id) {
+        let p = player(id);
+        p.active = !p.active;
+        save();
+      }
+      function deletePlayer(id) {
+        if (!editing) return;
+        let p = player(id);
+        if (!p) return;
+        let w = data.weeks.filter((w) => w.players.includes(id)).length,
+          m = data.matches.filter(
+            (m) => m.mvp === id || m.records.some((r) => r.id === id),
+          ).length;
+        if (
+          !confirm(
+            `${p.name} · ${p.cohort}기 선수를 삭제하시겠습니까?\n참가 명단 ${w}건, 경기 기록 ${m}건에서 해당 선수 기록이 제거됩니다. 득점·도움·MVP 및 경기 스코어도 변경될 수 있습니다. 복구하려면 사전 JSON 백업이 필요합니다. 기록을 보존하려면 비활성화를 사용하세요.`,
+          )
+        )
+          return;
+        data.weeks.forEach(
+          (w) => (w.players = w.players.filter((x) => x !== id)),
+        );
+        data.matches.forEach((m) => {
+          m.records = m.records.filter((r) => r.id !== id);
+          if (m.mvp === id) m.mvp = "";
+        });
+        data.players = data.players.filter((x) => x.id !== id);
+        save();
+      }
+      function download(html) {
+        let content = JSON.stringify(data, null, 2);
+        if (html) {
+          let clone = document.documentElement.cloneNode(true);
+          clone.querySelector("#published").textContent = content.replace(
+            /</g,
+            "\\u003c",
+          );
+          for (let id of ["season", "nav", "view"])
+            clone.querySelector("#" + id).innerHTML = "";
+          content = "<!doctype html>" + clone.outerHTML;
+        }
+        let a = document.createElement("a");
+        a.href = URL.createObjectURL(
+          new Blob([content], {
+            type: html ? "text/html" : "application/json",
+          }),
+        );
+        a.download = html ? "index.html" : "records.json";
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+      }
+      async function importData(input) {
+        try {
+          let d = JSON.parse(await input.files[0].text());
+          if (
+            !["players", "seasons", "weeks", "matches"].every((k) =>
+              Array.isArray(d[k]),
+            ) ||
+            !d.players.every(
+              (p) =>
+                typeof p.id === "string" &&
+                typeof p.name === "string" &&
+                Number.isInteger(p.cohort),
+            ) ||
+            !d.weeks.every((w) => Array.isArray(w.players)) ||
+            !d.matches.every((m) => Array.isArray(m.records))
+          )
+            throw Error();
+          delete d.history;
+          data = d;
+          sid = d.seasons[0]?.id;
+          editWeek = editMatch = "";
+          save();
+        } catch {
+          alert("올바른 백업 파일이 아닙니다");
+        }
+      }
+      render();
+    </script>
+    <script>
+      Promise.all([
+        document.fonts.load("500 16px ROKAF", "공군"),
+        document.fonts.load("700 16px ROKAF", "공군"),
+      ])
+        .then((r) => {
+          document.getElementById("fontstatus").textContent = r.every(
+            (a) => a.length && a.every((f) => f.status === "loaded"),
+          )
+            ? "강한공군체 로딩 완료"
+            : "강한공군체 로딩 실패 · 기본 서체 사용";
+        })
+        .catch(() => {
+          document.getElementById("fontstatus").textContent =
+            "강한공군체 로딩 실패 · 인터넷 연결 확인";
+        });
+    </script>
+  </body>
+</html>
